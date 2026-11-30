@@ -35,6 +35,9 @@ export type ProductInformationProps = {
     from_price?: boolean;
     store?: string;
     brand?: string | null;
+    condition?: "novo" | "usado" | null;
+    gender?: "feminino" | "masculino" | "unissex" | "infantil" | null;
+    material?: string | null;
     images?: string[];
     image?: string;
     promotion?: {id: string; name: string} | null;

@@ -15,11 +15,12 @@ const ProductPage = () => {
     const query = useGet(id ?? "");
     const product = query.data?.data as ProductInformationProps | undefined;
     const selectedSku = selection?.productId === id ? product?.skus?.find(sku => sku.id === selection?.skuId) : undefined;
+    const genderLabels = {feminino: "Feminino", masculino: "Masculino", unissex: "Unissex", infantil: "Infantil"};
     return <DefaultTemplate><ScrollToTop />
         <Navigation aria-label="Navegação do produto"><Link to="/">Início</Link><FiChevronRight /><Link to="/search">Produtos</Link><FiChevronRight /><span>{product?.title ?? "Detalhes do produto"}</span></Navigation>
         {query.isError || (!query.isLoading && !product) ? <Empty><h1>Não foi possível carregar este produto</h1><p>Ele pode estar indisponível. Explore outros produtos ou tente novamente.</p><button type="button" onClick={() => query.refetch()}>Tentar novamente</button><Link to="/search">Voltar ao catálogo</Link></Empty> : <>
             <ProductLayout><ImagePreview key={`${id}-${selectedSku?.id ?? "default"}`} featuredImage={selectedSku?.image_url} isLoading={query.isLoading} title={product?.title} images={product?.images?.length ? product.images : product?.image ? [product.image] : []} /><ProductInfo key={id} isLoading={query.isLoading} product={product!} selectedSku={selectedSku} onSelectSku={skuId => setSelection({productId:id!,skuId})} /></ProductLayout>
-            {product && <Details><div><Eyebrow>CONHEÇA CADA DETALHE</Eyebrow><h2>Sobre o produto</h2></div><Description>{product.description?.trim() || "O vendedor ainda não adicionou uma descrição para este produto."}</Description><Specs><div><dt>Código do produto</dt><dd>{product.code}</dd></div>{product.brand && <div><dt>Marca</dt><dd>{product.brand}</dd></div>}<div><dt>Loja</dt><dd>{product.store || "Loja local"}</dd></div></Specs></Details>}
+            {product && <Details><div><Eyebrow>CONHEÇA CADA DETALHE</Eyebrow><h2>Sobre o produto</h2></div><Description>{product.description?.trim() || "O vendedor ainda não adicionou uma descrição para este produto."}</Description><Specs><div><dt>Código do produto</dt><dd>{product.code}</dd></div>{product.brand && <div><dt>Marca</dt><dd>{product.brand}</dd></div>}{product.gender && <div><dt>Gênero</dt><dd>{genderLabels[product.gender]}</dd></div>}{product.material?.trim() && <div><dt>Material</dt><dd>{product.material.trim()}</dd></div>}{product.condition && <div><dt>Condição</dt><dd>{product.condition === "novo" ? "Novo" : "Usado"}</dd></div>}</Specs></Details>}
             <Back to="/search"><FiArrowLeft />Continuar explorando produtos</Back>
         </>}
     </DefaultTemplate>;

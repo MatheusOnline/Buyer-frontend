@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styled from "styled-components";
-import { FiCheck, FiMinus, FiPlus, FiShoppingBag, FiShoppingCart } from "react-icons/fi";
+import { FiCheck, FiMinus, FiPlus, FiShoppingCart } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { ProductInformationProps, ProductVariation } from "../../../../types/types.ts";
 import { useAuth } from "../../../../stores/useAuthStore.ts";
@@ -108,7 +108,6 @@ export const ProductInfo = ({product, isLoading, selectedSku, onSelectSku}: {pro
         <Primary type="button" disabled={!stock || busy || needsSelection} onClick={() => purchase(true)}>{checkout.isPending ? "Preparando compra…" : "Comprar agora"}</Primary>
         <Secondary type="button" disabled={!stock || busy || needsSelection} onClick={() => purchase(false)}><FiShoppingCart />{cart.isPending ? "Adicionando…" : "Adicionar ao carrinho"}</Secondary>
         {(cart.isError || checkout.isError) && <Error role="alert">{cartError(cart.error ?? checkout.error)}</Error>}
-        <Store><StoreIcon><FiShoppingBag /></StoreIcon><div><Muted>Vendido por</Muted><strong>{product.store || "Loja local"}</strong></div></Store>
     </Panel>;
 };
 const Panel = styled.section`min-width:0;background:white;border:1px solid #e9eef2;border-radius:8px;padding:30px;display:flex;flex-direction:column;align-self:start;@media(max-width:700px){padding:22px;}`;
@@ -126,8 +125,6 @@ const Counter = styled.div`display:flex;align-items:center;border:1px solid #dce
 const Primary = styled.button`width:100%;min-height:48px;border:1px solid var(--action-primary);border-radius:6px;background:var(--action-primary);color:#fff;font-weight:650;font-size:15px;cursor:pointer;transition:background .18s,border-color .18s;&:hover:not(:disabled){background:var(--action-primary-hover);border-color:var(--action-primary-hover);} &:disabled{opacity:.5;cursor:default;}&:focus-visible{outline:3px solid var(--action-primary);outline-offset:3px;}`;
 const Secondary = styled(Primary)`display:flex;gap:9px;align-items:center;justify-content:center;margin-top:10px;background:white;color:var(--action-primary-text);&:hover:not(:disabled){background:var(--action-primary-soft);}`;
 const Error = styled.p`font-size:13px;color:#aa3948;`;
-const Store = styled.div`display:flex;gap:12px;align-items:center;border-top:1px solid #eef1f4;padding-top:22px;margin-top:24px;strong{font-size:14px;color:#334f60;}`;
-const StoreIcon = styled.div`display:grid;place-items:center;width:42px;height:42px;border-radius:6px;background:#eff8fb;color:#3287a6;font-size:22px;`;
 const Loading = styled.div`height:90px;background:#f1f5f7;border-radius:6px;margin-bottom:20px;`;
 
 const Variations = styled.fieldset`border:0;padding:0;margin:20px 0 0;min-width:0;legend{font-size:13px;font-weight:600;color:#405e6f;margin-bottom:12px;}p{margin-top:10px;}`;

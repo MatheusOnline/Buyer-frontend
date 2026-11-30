@@ -80,7 +80,6 @@ export function ProductCard({
                     </Rating>
                 )}
                 <ProductName to={url}>{name}</ProductName>
-                <Store>{store || "Loja local"}</Store>
 
                 <PurchaseRow>
                     <PriceBlock>
@@ -188,16 +187,6 @@ const ProductName = styled(Link)`
     text-decoration: none;
     color: #323439;
     @media(max-width: 550px) { font-size: 12px; min-height: 35px; }
-`;
-const Store = styled.p`
-    margin-top: 3px;
-    color: #89919e;
-    font-size: 11px;
-    line-height: 1.5;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    @media(max-width: 550px) { font-size: 10px; }
 `;
 const Rating = styled.div`
     display: flex;
