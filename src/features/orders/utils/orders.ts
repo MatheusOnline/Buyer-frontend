@@ -17,6 +17,8 @@ export function paymentLink(order:Pick<Order,'checkoutId'|'payment_id'|'payment_
 export function orderDate(value:string|null) {if(!value||!Number.isFinite(new Date(value).getTime()))return 'Data indisponível';return new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium'}).format(new Date(value));}
 
 export function deliveryStatus(item:import('../types.ts').Fulfillment){
+ if(item.status==='cancel_pending')return {key:'review',label:'Cancelamento em análise',description:'A loja solicitou o estorno. O pedido não seguirá para entrega enquanto o pagamento é analisado.'};
+ if(item.status==='cancelled')return {key:'closed',label:'Venda cancelada',description:'A loja cancelou a venda e o pagamento foi estornado.'};
  if(item.payment_status==='refunded'||item.payment_status==='charged_back')return {key:'closed',label:'Pagamento estornado',description:'Consulte o suporte para informações sobre o pagamento.'};
  if(item.delivery_reported_at)return {key:'review',label:'Entrega em análise',description:'Você informou que não recebeu este pacote.'};
  if(item.receipt_confirmed_at)return {key:'delivered',label:'Recebimento confirmado',description:'Você confirmou que recebeu este pacote.'};
