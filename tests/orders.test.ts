@@ -20,9 +20,18 @@ it('tracks transport separately from payment and preserves mixed-store receipt s
  expect(purchaseStatus({...order,status:'paid',fulfillments:[{...delivery,status:'delivered',receipt_confirmed_at:'2026-10-26T13:00:00Z'}]}).label).toBe('Recebimento confirmado');
  expect(deliveryStatus({...delivery,status:'delivered',delivery_reported_at:'2026-10-26T13:00:00Z'}).description).toContain('não recebeu');
  expect(deliveryStatus({...delivery,payment_status:'refunded'}).label).toBe('Pagamento estornado');
+ expect(purchaseStatus({...order,status:'cancelled',fulfillments:[{...delivery,status:'cancelled',payment_status:'refunded'}]}).label).toBe('Cancelado pelo vendedor');
+ expect(deliveryStatus({...delivery,status:'paid',payment_status:'refunded'}).label).toBe('Pagamento estornado');
  expect(purchaseStatus({...order,status:'paid',fulfillments:[delivery,{...delivery,id:'two',payment_status:'refunded'}]}).label).toBe('Estorno parcial');
  expect(purchaseStatus({...order,status:'paid',fulfillments:[{...delivery,payment_status:'refunded'},{...delivery,id:'two',payment_status:'refunded'}]}).label).toBe('Pagamento estornado');
 });
 it('contacts support with the selected reference without embedding private customer data',async()=>{
  const {supportLinks}=await import('../src/features/orders/utils/orders');const links=supportLinks('ABC12345');expect(links.whatsapp).toContain('https://wa.me/');expect(decodeURIComponent(links.whatsapp)).toContain('ABC12345');expect(links.email).toMatch(/^mailto:/);
+});
+it('associates each product with the correct store delivery',async()=>{
+ const {fulfillmentForProduct}=await import('../src/features/orders/utils/orders');
+ const deliveries=[{id:'store-a',products:[{id:'item-1'},{id:'item-2'}]},{id:'store-b',products:[{id:'item-3'}]}] as import('../src/features/orders/types').Fulfillment[];
+ expect(fulfillmentForProduct({fulfillments:deliveries},'item-2')?.id).toBe('store-a');
+ expect(fulfillmentForProduct({fulfillments:deliveries},'item-3')?.id).toBe('store-b');
+ expect(fulfillmentForProduct({fulfillments:deliveries},'missing')).toBeUndefined();
 });

@@ -10,6 +10,7 @@ export function useLoginForm(onSuccess:()=>void) {
     const [message,setMessage] = useState("");
     const inFlight = useRef(false);
     const login = useLogin();
+    
     function update(field:keyof LoginCredentials,value:string) {
         setValues(previous => ({...previous,[field]:value}));
         setErrors(previous => ({...previous,[field]:undefined}));
